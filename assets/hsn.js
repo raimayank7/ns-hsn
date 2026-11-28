@@ -205,6 +205,9 @@
   }
   function rates(m) { var s = []; m.forEach(function (x) { if (x.e.g != null && s.indexOf(x.e.g) < 0) s.push(x.e.g); }); return s.sort(function (a, b) { return a - b; }); }
   NS.hsnRate = function (code) { var m = rateMatch(String(code || '').replace(/\D/g, '')); return { one: oneRate(m), all: rates(m), entries: m }; };
+  /* byof-bulkcheck (28 Nov 2026): what the whole-list check (chkcore.js) needs, once the data is loaded */
+  function bulkApi() { return DATA ? { desc: DATA.desc, check: check, rate: NS.hsnRate, exempt: function (c) { return exmMatch(c); }, svc: svcMatch, inForce: DATA.r.inForceFrom, checked: DATA.r.checked, listDate: DATA.h.date } : null; }
+  NS.hsnBulk = function () { return loadData().then(bulkApi); };
 
   function hit(w, x) { return x === w || w.length > 2 && x.indexOf(w) === 0; }
   function scoreWords(ws, tw) {
@@ -551,6 +554,7 @@
       '<label for="hs-q" class="gt-lbl">' + esc(t('hs.f.lbl')) + '</label><input id="hs-q" type="search" dir="ltr" autocomplete="off" placeholder="cotton, furniture, 61, repair">' +
       '<div data-hs-found aria-live="polite"></div></section>' +
       '</div>' +
+      '<div data-bulk-mount="hsn"></div>' +   /* byof-bulkcheck (28 Nov 2026): "Check a whole list" (bulkcheck.js) */
       '<section class="gt-card gt-noprint" aria-labelledby="hs-h3"><h2 id="hs-h3">' + esc(t('hs.h.items')) + '</h2><p class="soft">' + esc(t('hs.i.help')) + '</p><div data-hs-items><div class="shim" style="height:80px"></div></div></section>';
     var inp = $('#hs-in', root);
     inp.value = keep; $('#hs-q', root).value = keepQ;
@@ -566,6 +570,7 @@
         if (c && navigator.clipboard) navigator.clipboard.writeText(c).then(function () { NS.toast(t('hs.copied')); go(); }, go); else go();
       }
     };
+    if (NS.bulkMount) NS.bulkMount($('[data-bulk-mount]', root), 'hsn');
     showCheck(); showFind();
     NSStore.ready().then(loadItems);
     loadData().then(function () { if (!root) return; showCheck(); showFind(); loadItems(); },
@@ -573,7 +578,7 @@
   }
 
   if (window.NS_HSN_TEST) window.NS_HSN_TEST({ use: function (h, r) { var desc = {}; h.goods.forEach(function (x) { desc[x[0]] = x[1]; }); h.sac.forEach(function (x) { desc[x[0]] = x[1]; }); prep(h, r);
-    DATA = { h: h, r: r, desc: desc, all: h.goods.concat(h.sac.map(function (x) { return [x[0], x[1], 1]; })) }; index(DATA); }, find: findBoth, stem: stem });
+    DATA = { h: h, r: r, desc: desc, all: h.goods.concat(h.sac.map(function (x) { return [x[0], x[1], 1]; })) }; index(DATA); }, find: findBoth, stem: stem, bulk: bulkApi });
   function start() { root = $('#hsn-tool'); if (root) render(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
   document.addEventListener('ns-lang', function () { if (root) render(); });
