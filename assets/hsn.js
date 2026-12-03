@@ -372,6 +372,7 @@
       '<small dir="ltr" lang="en">' + esc(e.n) + ', S. No. ' + esc(e.s) + ' · ' + esc(e.c) + '</small>' +
       (kind === 'part' ? ' <small class="hs-part">' + esc(t('hs.r.part')) + '</small>' : '') +
       (e.chg ? ' <small class="hs-chg">' + esc(t('hs.r.chg', { n: e.chg })) + '</small>' : '') +
+      (e.w ? e.w.map(function (w) { return '<br><small class="hs-was">' + esc(t('hs.r.was', { d: NS.fmtDate(w.to), r: rateTxt(w.g) })) + ' <span dir="ltr" lang="en">(' + esc(w.n) + ')</span></small>'; }).join('') : '') +
       (e.list ? '<details><summary>' + esc(t('hs.r.list', { n: e.list.length })) + '</summary><ol dir="ltr" lang="en">' + e.list.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol></details>' : '') +
       '</div></li>';
   }
@@ -396,7 +397,7 @@
         : '<p class="gt-badge warn">' + esc(t('hs.r.many')) + '</p>';
       h += '<ul class="hs-ents">' + m.map(function (x) { return entryHtml(x.e, x.kind); }).join('') + '</ul>';
     }
-    return h + '<p class="soft hs-src">' + esc(t('hs.r.src', { d: NS.fmtDate(DATA.r.checked) })) + '</p>';
+    return h + '<p class="soft hs-src">' + esc(t('hs.r.src', { d: NS.fmtDate(DATA.r.checked) })) + '</p><p class="soft">' + esc(t('hs.r.since')) + '</p>';
   }
   function officialHtml(c, sac) {
     if (!DATA) return '';
