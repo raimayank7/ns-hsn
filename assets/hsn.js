@@ -199,6 +199,13 @@
   }
   /* the one rate for a code, or null when the user has to choose */
   function oneRate(m) {
+    /* audit 3 Dec: an entry written for the heading itself (8517 "All goods", 18%) decides; entries that name whole chapters
+       (84, 85, 94: renewable energy devices, pump parts, e-waste) are for those special goods only and no longer turn a
+       smartphone into "5% / 18%" */
+    if (m.length && m[0].kind === 'all' && m[0].spec >= 4) {
+      var top = m.filter(function (x) { return x.kind === 'all' && x.spec === m[0].spec; });
+      if (top.every(function (x) { return x.e.g === top[0].e.g; }) && m.every(function (x) { return x.spec === m[0].spec || x.spec <= 2; })) return top[0].e.g;
+    }
     if (!m.length || m.some(function (x) { return x.kind !== 'all'; })) return null;
     var g = m[0].e.g;
     return m.every(function (x) { return x.e.g === g; }) ? g : null;
@@ -227,6 +234,8 @@
     /* a heading that STARTS with the word (SCREWS, BOLTS…) above one that only mentions it (…screwing…) (round C) */
     if (x._f == null) x._f = stem(words(x[1])[0] || '');
     if (x._f === ws[0]) s += 2;
+    /* audit 3 Dec: the words side by side, in the order typed ("hair oil"), beat the same words far apart ("oil presses ... human hair") */
+    if (ws.length > 1) { var j = x._w.indexOf(ws[0]); if (j >= 0 && ws.every(function (w, k) { var y = x._w[j + k]; return y && hit(w, y); })) s += 4; }
     return s;
   }
   /* several words and no code has them all (pvc pipe): codes with the most of the words, best first (round C) */
