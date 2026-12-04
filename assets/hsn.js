@@ -256,7 +256,8 @@
     'tmt': 'bars rods steel', 'toothpaste': 'dentifrices', 'petrol': 'motor spirit', 'geyser': 'water heaters', 'mixer': 'food grinders', 'mixie': 'food grinders',
     'notebook': 'exercise books', 'copy': 'exercise books',
     'pvc pipe': 'tubes pipes hoses plastics', 'pipe fitting': 'tubes pipes fittings', 'hinge': 'hinges', 'kabza': 'hinges', 'kabja': 'hinges', 'ਕਬਜ਼ਾ': 'hinges', 'कब्ज़ा': 'hinges', 'कब्जा': 'hinges',
-    'ladder': 'other articles aluminium', 'ladders': 'other articles aluminium', 'seedhi': 'other articles aluminium', 'sidhi': 'other articles aluminium', 'tap': 'taps cocks valves', 'nal': 'taps cocks valves', 'dupatta': 'shawls', 'cooler': 'air coolers', 'specs': 'spectacles', 'chashma': 'spectacles', 'pen': 'ball point pens'
+    'ladder': 'other articles aluminium', 'ladders': 'other articles aluminium', 'seedhi': 'other articles aluminium', 'sidhi': 'other articles aluminium', 'tap': 'taps cocks valves', 'nal': 'taps cocks valves', 'dupatta': 'shawls', 'cooler': 'air coolers', 'specs': 'spectacles', 'chashma': 'spectacles', 'pen': 'ball point pens',
+    'hair oil': 'preparations hair', 'coconut hair oil': 'preparations hair'
   };
   /* everyday words for services and trades (user test 2026-11-06): each one or more searches of the official words; the codes
      they lead to: accountant 998222 / 998221 / 998231, software 997331 / 998434, lawyer 998211-998216, and so on */
