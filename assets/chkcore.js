@@ -170,7 +170,7 @@
       if ('gst' in L.map) {
         var yg = s(row.cells[L.map.gst]).replace(/%/g, '').trim();
         if (yg) {
-          var g = parseFloat(yg); if (/^0?\.\d+$/.test(yg) && g < 1) g = Math.round(g * 10000) / 100;   /* 0.18 = 18% (an Excel percent cell) */
+          var g = parseFloat(yg); if (/^0?\.\d+$/.test(yg) && g < 1 && !(o.rateSet && o.rateSet.indexOf(g) >= 0)) g = Math.round(g * 10000) / 100;   /* 0.18 = 18% (an Excel percent cell) */
           if (!isFinite(g)) notes.push(t('bl.h.badgst', { g: yg }));
           else if (o.rateSet && o.rateSet.length && !o.exempt && o.rateSet.indexOf(g) < 0) { notes.push(t('bl.h.yourgst', { g: g, r: o.rateSet.map(rt).join(' / ') })); o.gstOff = 1; }
         }
