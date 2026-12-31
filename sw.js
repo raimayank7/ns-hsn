@@ -1,5 +1,5 @@
-const CACHE = 'ns-hsn-aa46fde078';
-const SHELL = ["/", "/assets/b-gsttools.81de5f1c68.css", "/assets/b-core.cee46f2eb0.js", "/assets/b-store.2180d7d5bc.js", "/assets/books.js?v=a5eef945e3", "/assets/xlsx.js?v=1433e62b5b", "/assets/tally.js?v=0e19932c25", "/assets/acct.js?v=74872c0977", "/assets/cashare.js?v=c7cf4d6b68", "/assets/caui.js?v=b89018e749", "/assets/rpcore.js?v=08e4a53604", "/assets/pmforms.js?v=bc331e94da"];
+const CACHE = 'ns-hsn-f1aa6ce452';
+const SHELL = ["/", "/assets/b-gsttools.f68e13aa4d.css", "/assets/b-core.cee46f2eb0.js", "/assets/b-store.af6a64c7e9.js", "/assets/books.js?v=a5eef945e3", "/assets/xlsx.js?v=1433e62b5b", "/assets/tally.js?v=0e19932c25", "/assets/acct.js?v=74872c0977", "/assets/cashare.js?v=c7cf4d6b68", "/assets/caui.js?v=b89018e749", "/assets/rpcore.js?v=08e4a53604", "/assets/pmforms.js?v=bc331e94da"];
 const WARM = [], LGROUPS = [];
 const slow = () => { const c = self.navigator && navigator.connection; return !!c && (c.saveData || /2g/.test(c.effectiveType || '')); };
 const keep = (c, list) => Promise.allSettled(list.map(u => c.match(u).then(m => m || c.add(u))));
